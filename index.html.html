@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>중국어 · 일본어 4개국어 단어장</title>
+<style>
+  :root{
+    --bg:#f6f8fb;
+    --card:#ffffff;
+    --text:#172033;
+    --muted:#687386;
+    --line:#e6eaf0;
+    --accent:#315efb;
+    --accent-soft:#eef2ff;
+    --green:#117a65;
+    --green-soft:#eaf8f4;
+    --orange:#a45b12;
+    --orange-soft:#fff4e6;
+    --shadow:0 10px 30px rgba(24,39,75,.07);
+    --radius:18px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans KR","Noto Sans CJK KR",Arial,sans-serif;color:var(--text)}
+  .wrap{max-width:1400px;margin:0 auto;padding:34px 22px 50px}
+  .hero{background:linear-gradient(135deg,#ffffff 0%,#f7f9ff 100%);border:1px solid var(--line);border-radius:24px;padding:28px 30px;box-shadow:var(--shadow);display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:22px}
+  .eyebrow{font-size:12px;font-weight:800;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+  h1{margin:0;font-size:32px;line-height:1.2;letter-spacing:-.03em}
+  .subtitle{margin:10px 0 0;color:var(--muted);font-size:15px}
+  .count{display:flex;align-items:center;gap:12px;white-space:nowrap}
+  .count .num{font-size:30px;font-weight:800;color:var(--accent)}
+  .count .label{font-size:13px;color:var(--muted)}
+  .toolbar{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow);display:flex;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+  .search{flex:1 1 280px;position:relative}
+  .search input{width:100%;height:46px;border:1px solid var(--line);border-radius:12px;padding:0 15px;font-size:14px;outline:none;background:#fbfcfe}
+  .search input:focus{border-color:#b8c5ff;box-shadow:0 0 0 4px rgba(49,94,251,.08)}
+  .filter{display:flex;gap:8px;align-items:center}
+  .chip{border:1px solid var(--line);background:#fff;color:#4e586b;padding:11px 13px;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer}
+  .chip.active{background:var(--accent);color:#fff;border-color:var(--accent)}
+  .summary{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:20px}
+  .stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 17px;box-shadow:var(--shadow)}
+  .stat .k{font-size:12px;color:var(--muted);margin-bottom:6px}.stat .v{font-size:20px;font-weight:800;letter-spacing:-.02em}
+  .table-card{background:var(--card);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden}
+  .table-head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+  .table-title{font-size:16px;font-weight:800}.table-note{font-size:12px;color:var(--muted)}
+  .table-wrap{overflow:auto}
+  table{width:100%;border-collapse:separate;border-spacing:0;min-width:1040px}
+  th{position:sticky;top:0;z-index:2;background:#fbfcfe;color:#667085;font-size:11px;letter-spacing:.04em;text-transform:uppercase;font-weight:800;text-align:left;padding:13px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+  td{padding:16px 14px;border-bottom:1px solid #edf0f4;vertical-align:top;background:#fff}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover td{background:#fafbff}
+  .idx{width:42px;color:#9aa3b2;font-size:12px;font-weight:800}
+  .ko{font-weight:800;font-size:14px}.en{font-size:12px;color:var(--muted);margin-top:4px;line-height:1.4}
+  .cn{font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",sans-serif;font-size:23px;font-weight:700;line-height:1.15}.pinyin{font-size:12px;color:var(--accent);margin-top:6px;font-family:"Noto Sans",Arial,sans-serif;font-weight:700}
+  .jp{font-family:"Noto Sans JP","Yu Gothic","Hiragino Kaku Gothic ProN",Meiryo,sans-serif;font-size:20px;font-weight:700;line-height:1.2}.furi{font-size:11px;color:var(--green);margin-top:6px;font-weight:800}
+  .tag{display:inline-flex;padding:5px 8px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+  .tag-cn{background:var(--accent-soft);color:var(--accent)}.tag-jp{background:var(--green-soft);color:var(--green)}
+  .footer{margin-top:14px;color:#7b8494;font-size:12px;text-align:right}
+  .empty{padding:40px;text-align:center;color:var(--muted);display:none}
+  @media(max-width:900px){.hero{align-items:flex-start;flex-direction:column}.summary{grid-template-columns:repeat(2,1fr)}h1{font-size:28px}}
+  @media(max-width:600px){.wrap{padding:18px 12px 30px}.hero{padding:22px}.summary{grid-template-columns:1fr 1fr}.count .num{font-size:24px}.toolbar{padding:10px}.table-card{border-radius:16px}th,td{padding:13px 11px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div>
+      <div class="eyebrow">4-Language Vocabulary Dashboard</div>
+      <h1>중국어 · 일본어 핵심 단어장</h1>
+      <p class="subtitle">한국어 뜻을 기준으로 영어 · 중국어 · 일본어를 나란히 비교할 수 있도록 정리했습니다.</p>
+    </div>
+    <div class="count"><div class="num" id="heroCount">20</div><div class="label">핵심 단어</div></div>
+  </section>
+
+  <section class="summary">
+    <div class="stat"><div class="k">한국어</div><div class="v">20개</div></div>
+    <div class="stat"><div class="k">English</div><div class="v">20개</div></div>
+    <div class="stat"><div class="k">中文</div><div class="v">20개 + 병음</div></div>
+    <div class="stat"><div class="k">日本語</div><div class="v">20개 + 후리가나</div></div>
+  </section>
+
+  <section class="toolbar">
+    <div class="search"><input id="search" type="text" placeholder="단어 검색 · 예: 행복, happy, 幸福, 幸せ" /></div>
+    <div class="filter" id="filters">
+      <button class="chip active" data-filter="all">전체</button>
+      <button class="chip" data-filter="emotion">감정·성격</button>
+      <button class="chip" data-filter="action">행동</button>
+      <button class="chip" data-filter="state">상태·특성</button>
+      <button class="chip" data-filter="daily">일상</button>
+    </div>
+  </section>
+
+  <section class="table-card">
+    <div class="table-head">
+      <div class="table-title">Vocabulary Matrix</div>
+      <div class="table-note" id="resultNote">20개 표시</div>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>#</th><th>한국어</th><th>English</th><th>中文 / Pinyin</th><th>日本語 / ふりがな</th><th>분류</th></tr></thead>
+        <tbody id="tbody"></tbody>
+      </table>
+      <div class="empty" id="empty">검색 결과가 없습니다.</div>
+    </div>
+  </section>
+  <div class="footer">Tip: 검색창에서 한국어·영어·중국어·병음·일본어 모두 검색할 수 있습니다.</div>
+</div>
+<script>
+const words = [
+  {ko:'인정하다',en:'admit / acknowledge',cn:'承认',py:'chéngrèn',jp:'認める',fu:'みとめる',cat:'action',label:'행동'},
+  {ko:'불평하다',en:'complain',cn:'抱怨',py:'bàoyuàn',jp:'文句を言う',fu:'もんくをいう',cat:'action',label:'행동'},
+  {ko:'공연하다 / 연기하다',en:'perform',cn:'表演',py:'biǎoyǎn',jp:'演じる / 公演する',fu:'えんじる / こうえんする',cat:'action',label:'행동'},
+  {ko:'할인하다',en:'discount / be on sale',cn:'打折',py:'dǎzhé',jp:'割引する',fu:'わりびきする',cat:'daily',label:'일상'},
+  {ko:'뛰어나다',en:'excellent / outstanding',cn:'出色',py:'chūsè',jp:'優れている',fu:'すぐれている',cat:'state',label:'특성'},
+  {ko:'반영하다',en:'reflect',cn:'反映',py:'fǎnyìng',jp:'反映する',fu:'はんえいする',cat:'action',label:'행동'},
+  {ko:'축하하다',en:'congratulate',cn:'恭喜',py:'gōngxǐ',jp:'祝う',fu:'いわう',cat:'action',label:'행동'},
+  {ko:'자랑스럽다 / 거만하다',en:'proud / arrogant',cn:'骄傲',py:"jiāo'ào",jp:'誇らしい / 傲慢だ',fu:'ほこらしい / ごうまんだ',cat:'emotion',label:'감정·성격'},
+  {ko:'거절하다',en:'refuse / reject',cn:'拒绝',py:'jùjué',jp:'断る',fu:'ことわる',cat:'action',label:'행동'},
+  {ko:'침착하다 / 냉정하다',en:'calm / composed',cn:'冷静',py:'lěngjìng',jp:'冷静だ',fu:'れいせいだ',cat:'state',label:'상태·특성'},
+  {ko:'길을 잃다',en:'get lost',cn:'迷路',py:'mílù',jp:'道に迷う',fu:'みちにまよう',cat:'daily',label:'일상'},
+  {ko:'인내심 / 참을성',en:'patience / patient',cn:'耐心',py:'nàixīn',jp:'忍耐力 / 根気',fu:'にんたいりょく / こんき',cat:'state',label:'상태·특성'},
+  {ko:'평소 / 평상시',en:'usually / ordinarily',cn:'平时',py:'píngshí',jp:'普段',fu:'ふだん',cat:'daily',label:'일상'},
+  {ko:'친절하다 / 친근하다',en:'kind / friendly',cn:'亲切',py:'qīnqiè',jp:'親切だ',fu:'しんせつだ',cat:'emotion',label:'감정·성격'},
+  {ko:'결점 / 단점',en:'shortcoming / weakness',cn:'缺点',py:'quēdiǎn',jp:'欠点',fu:'けってん',cat:'state',label:'상태·특성'},
+  {ko:'깊다 / 인상적이다',en:'profound / deep',cn:'深刻',py:'shēnkè',jp:'深刻だ',fu:'しんこくだ',cat:'state',label:'상태·특성'},
+  {ko:'익숙하다 / 잘 알다',en:'be familiar with',cn:'熟悉',py:'shúxī',jp:'よく知っている / 慣れている',fu:'よくしっている / なれている',cat:'state',label:'상태·특성'},
+  {ko:'논의하다 / 토론하다',en:'discuss',cn:'讨论',py:'tǎolùn',jp:'話し合う / 議論する',fu:'はなしあう / ぎろんする',cat:'action',label:'행동'},
+  {ko:'위험하다',en:'dangerous',cn:'危险',py:'wēixiǎn',jp:'危険だ',fu:'きけんだ',cat:'state',label:'상태·특성'},
+  {ko:'행복하다',en:'happy / happiness',cn:'幸福',py:'xìngfú',jp:'幸せだ',fu:'しあわせだ',cat:'emotion',label:'감정·성격'}
+];
+let active='all';
+const tbody=document.getElementById('tbody'), search=document.getElementById('search'), resultNote=document.getElementById('resultNote'), empty=document.getElementById('empty'), heroCount=document.getElementById('heroCount');
+function render(){
+  const q=search.value.trim().toLowerCase();
+  const filtered=words.filter(w=>{
+    const hay=[w.ko,w.en,w.cn,w.py,w.jp,w.fu,w.label].join(' ').toLowerCase();
+    return (active==='all'||w.cat===active) && (!q||hay.includes(q));
+  });
+  tbody.innerHTML='';
+  filtered.forEach((w,i)=>{
+    const tr=document.createElement('tr');
+    tr.innerHTML=`<td class="idx">${String(i+1).padStart(2,'0')}</td><td><div class="ko">${w.ko}</div></td><td><div class="en">${w.en}</div></td><td><div class="cn">${w.cn}</div><div class="pinyin">${w.py}</div></td><td><div class="jp">${w.jp}</div><div class="furi">${w.fu}</div></td><td><span class="tag ${w.cat==='action'?'tag-cn':w.cat==='emotion'?'tag-jp':'tag-cn'}">${w.label}</span></td>`;
+    tbody.appendChild(tr);
+  });
+  resultNote.textContent=`${filtered.length}개 표시`;
+  empty.style.display=filtered.length?'none':'block';
+  heroCount.textContent=filtered.length;
+}
+document.querySelectorAll('.chip').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));btn.classList.add('active');active=btn.dataset.filter;render();}));
+search.addEventListener('input',render);
+render();
+</script>
+</body>
+</html>
